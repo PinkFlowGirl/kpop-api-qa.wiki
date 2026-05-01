@@ -1,119 +1,93 @@
-# Plano de Testes
+TEST PLAN - API DE SHOWS DE K-POP
+Versao: 1.0
+Data: 01/05/2026
+Projeto: K-pop Show Management API
+Responsavel: Claudia de Oliveira Mangueira
 
-## 1. Objetivo
+1. INTRODUCAO
+Este documento define o plano de testes para a API de gerenciamento de shows de K-pop, incluindo funcionalidades de cadastro de grupos
 
-Este plano de testes tem como objetivo garantir a qualidade da API de grupos de K-pop, validando que todas as funcionalidades atendem às User Stories e às Regras de Negócio definidas.
+O objetivo e garantir que o sistema atenda aos requisitos funcionais e não funcionais, com foco em confiabilidade, consistência de dados e validação de regras de negocio.
 
----
+2. OBJETIVOS DOS TESTES
+- Validar funcionamento dos endpoints da API REST
+- Garantir integridade das regras de negocio 
+- Identificar falhas funcionais e de integração
+- Validar respostas HTTP corretas (status codes e payloads)
+- Validar documentação Swagger
 
-## 2. Escopo
+3. ESCOPO DOS TESTES
 
-Serão testadas as seguintes funcionalidades:
+Incluído no escopo:
+- API de Grupos (CRUD)
+- Autenticação (login, se aplicável)
+- Validação de entradas (payloads inválidos)
+- Testes de performance
 
-### Autenticação
-- Login de usuário
-- Validação de token
-- Acesso a rotas protegidas
-
-### Gestão de Grupos
-- Cadastro de grupos
-- Listagem de grupos
-- Atualização de grupos
-- Exclusão de grupos
-
----
-
-## 3. Fora do Escopo
-
-- Interface gráfica (frontend)
-- Integrações externas
+Fora do escopo:
+- Interface frontend
 - Testes de segurança avançados
 
----
+4. TIPOS DE TESTE
+- Testes funcionais
+- Testes de integração
+- Testes de API
+- Testes de concorrência
+- Testes de performance
 
-## 4. Tipos de Teste
+5. FERRAMENTAS
+- Postman
+- K6
+- GitHub
+- Swagger
+- VS Code
+- Mocha
 
-Serão realizados os seguintes tipos de teste:
 
-- Testes funcionais  
-- Testes de integração  
-- Testes automatizados  
-- Testes de performance  
-
----
-
-## 5. Ferramentas
-
-- Postman (testes manuais)
-- Mocha + Chai (testes automatizados)
-- k6 (testes de performance)
-- Swagger (documentação da API)
-
----
-
-## 6. Ambiente de Teste
-
+6. AMBIENTE DE TESTE
 - Node.js
-- API rodando localmente (`localhost`)
+- Express.js
+- Ambiente local (localhost:3000)
 - Banco de dados em memória
+- Swagger em /api-docs
 
----
+7. CRITÉRIOS DE ENTRADA
+- API em execução sem erros críticos
+- Swagger acessível
+- Banco inicializado
+- Endpoints implementados
+- Postman collection disponível
 
-## 7. Critérios de Entrada
+8. CRITERIOS DE SAIDA
+- 100% dos testes críticos executados
+- Nenhum bug critico aberto
+- Taxa de sucesso maior ou igual a 95%
+- Performance dentro do esperado
 
-Os testes só poderão iniciar quando:
+9. ESTRATÉGIA DE TESTE
+- Testes manuais via Postman
+- Automação com Mocha, Chai e Supertest
+- Testes de carga com K6
 
-- A API estiver em execução  
-- Todas as rotas estiverem implementadas  
-- O ambiente estiver configurado corretamente  
+10. RISCOS E MITIGAÇÕES
+- Concorrência em ingressos: testes com carga
+- Inconsistência de dados: validação de integração
+- API instável: monitoramento de logs
 
----
+11. METRICAS DE QUALIDADE
+- Taxa de testes aprovados
+- Tempo de resposta
+- Numero de bugs críticos
+- Falhas sob carga
 
-## 8. Critérios de Saída
+12. ENTREGÁVEIS
+- Test Plan
+- Test Cases
+- Test Execution Report
+- Performance Report
+- Bug Reports
 
-Os testes serão considerados concluídos quando:
+13. RESPONSABILIDADES
+- Desenvolvimento: implementação da API
+- QA: planejamento e execução de testes
 
-- Todos os cenários de teste forem executados  
-- Bugs forem identificados e documentados  
-- Resultados forem registrados  
-
----
-
-## 9. Riscos
-
-- Falhas na autenticação  
-- Dados inconsistentes  
-- Problemas de performance sob carga  
-- Erros de validação não tratados  
-
----
-
-## 10. Estratégia de Testes
-
-A estratégia adotada será:
-
-- Validação das regras de negócio através de testes funcionais  
-- Cobertura das User Stories com cenários de teste  
-- Automação dos principais fluxos  
-- Execução de testes de carga com k6  
-
----
-
-## 11. Rastreabilidade
-
-Os testes serão baseados em:
-
-- User Stories (documentadas no Wiki)  
-- Regras de Negócio (documentadas no Wiki)  
-
-Cada cenário de teste estará vinculado a uma ou mais User Stories.
-
----
-
-## 12. Observações
-
-- Este plano de testes serve como guia para execução e validação da qualidade da API  
-- Deve ser atualizado conforme novas funcionalidades forem adicionadas  
-- Todos os testes devem ser documentados e reproduzíveis  
-
----
