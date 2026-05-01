@@ -1,222 +1,218 @@
-# Cenários e Casos de Teste
+# Casos de Testes – API K-Pop 
 
-## Visão Geral
+## Objetivo
 
-Este documento descreve os cenários e casos de teste da API de K-pop, com base nas User Stories e Regras de Negócio.
-
-Cada caso de teste contém:
-- ID
-- Descrição
-- Pré-condição
-- Passos
-- Resultado esperado
+Este documento contém os Casos de Testes da API de gerenciamento de sistema de shows de K-pop, cobrindo autenticação, grupos, conforme boas práticas da ISO/IEC/IEEE 29119.
 
 ---
 
-# Épico 1 – Autenticação
+## Escopo
+
+Endpoints cobertos:
+
+* Auth (Login/Register)
+* Groups
 
 ---
 
-## US01 – Login com sucesso
+## Test Cases – Auth
 
-### Cenário: Login válido
+TC-POST-01 – Cadastro válido de grupo
 
-**CT01 – Realizar login com credenciais válidas**
-- Pré-condição: Usuário cadastrado
-- Passos:
-  1. Enviar POST `/login`
-  2. Informar credenciais válidas
-- Resultado esperado:
-  - Status **200**
-  - Retorno de token válido
+Descrição: Validar criação de grupo com dados válidos.
+Pré-condição: API ativa
 
----
+- Entrada:
+```json
+{
+  "name": "IVE",
+  "debutYear": 2021,
+  "fandom": "DIVE",
+  "generation": 4
+}
+```
+- Resultado esperado: 201 Created
+- Retorna objeto criado com ID
+- Dados persistidos corretamente
 
-## US02 – Login inválido
-
-### Cenário: Login com erro
-
-**CT02 – Login com credenciais inválidas**
-- Pré-condição: Nenhuma
-- Passos:
-  1. Enviar POST `/login`
-  2. Informar credenciais inválidas
-- Resultado esperado:
-  - Status **401**
-  - Mensagem de erro
 
 ---
 
-## US03 – Acesso com token
+### TC-POST-02 – Nome obrigatório ausente
 
-### Cenário: Acesso autorizado
+Request:
 
-**CT03 – Acessar rota protegida com token válido**
-- Pré-condição: Usuário autenticado
-- Passos:
-  1. Enviar requisição para rota protegida
-  2. Incluir token válido no header
-- Resultado esperado:
-  - Status **200**
+{
+  "debutYear": 2021,
+  "fandom": "DIVE",
+  "generation": 4
+}
 
----
+* **Endpoint:** POST /auth/register
+* **Passos:**
 
-### Cenário: Acesso não autorizado
+  1. Enviar email já cadastrado
+* **Resultado esperado:**
 
-**CT04 – Acessar rota sem token**
-- Pré-condição: Nenhuma
-- Passos:
-  1. Enviar requisição sem token
-- Resultado esperado:
-  - Status **401**
+  * Status 409
+  * Mensagem de conflito
 
 ---
 
----
+### TC-03 – Login com credenciais válidas
 
-# Épico 2 – Gestão de Grupos
+* **Endpoint:** POST /auth/login
+* **Passos:**
 
----
+  1. Enviar email e senha válidos
+* **Resultado esperado:**
 
-## US04 – Criar grupo
-
-### Cenário: Criação com sucesso
-
-**CT05 – Criar grupo com dados válidos**
-- Pré-condição: Usuário autenticado
-- Passos:
-  1. Enviar POST `/groups`
-  2. Informar nome válido
-- Resultado esperado:
-  - Status **201**
-  - Grupo criado com sucesso
+  * Status 200
+  * Token JWT retornado
 
 ---
 
-### Cenário: Erro de validação
+### TC-04 – Login com senha inválida
 
-**CT06 – Criar grupo sem nome**
-- Pré-condição: Usuário autenticado
-- Passos:
-  1. Enviar POST `/groups` sem campo `name`
-- Resultado esperado:
-  - Status **400**
+* **Endpoint:** POST /auth/login
+* **Passos:**
 
----
+  1. Enviar email válido e senha incorreta
+* **Resultado esperado:**
 
-**CT07 – Criar grupo com nome vazio**
-- Pré-condição: Usuário autenticado
-- Passos:
-  1. Enviar POST `/groups` com `name=""`
-- Resultado esperado:
-  - Status **400**
+  * Status 401
 
 ---
 
-### Cenário: Duplicidade
+## 4. Test Cases – Groups
 
-**CT08 – Criar grupo duplicado**
-- Pré-condição: Grupo já cadastrado
-- Passos:
-  1. Enviar POST `/groups` com nome já existente
-- Resultado esperado:
-  - Status **400**
+### TC-05 – Criar grupo K-pop
 
----
+* **Endpoint:** POST /groups
+* **Pré-condição:** Usuário autenticado
+* **Passos:**
 
----
+  1. Enviar nome do grupo e membros
+* **Resultado esperado:**
 
-## US05 – Listar grupos
-
-### Cenário: Listagem
-
-**CT09 – Listar grupos com sucesso**
-- Pré-condição: Nenhuma
-- Passos:
-  1. Enviar GET `/groups`
-- Resultado esperado:
-  - Status **200**
-  - Lista de grupos
+  * Status 201
+  * Grupo criado
 
 ---
 
----
+### TC-06 – Listar grupos
 
-## US06 – Atualizar grupo
+* **Endpoint:** GET /groups
+* **Passos:**
 
-### Cenário: Atualização com sucesso
+  1. Fazer requisição
+* **Resultado esperado:**
 
-**CT10 – Atualizar grupo existente**
-- Pré-condição: Grupo cadastrado
-- Passos:
-  1. Enviar PUT `/groups/{id}`
-  2. Informar dados válidos
-- Resultado esperado:
-  - Status **200**
+  * Status 200
+  * Lista de grupos retornada
 
 ---
 
-### Cenário: Grupo inexistente
+### TC-07 – Buscar grupo por ID inexistente
 
-**CT11 – Atualizar grupo inexistente**
-- Pré-condição: Nenhuma
-- Passos:
-  1. Enviar PUT `/groups/{id}` com ID inválido
-- Resultado esperado:
-  - Status **404**
+* **Endpoint:** GET /groups/:id
+* **Passos:**
 
----
+  1. Informar ID inválido
+* **Resultado esperado:**
 
----
-
-## US07 – Deletar grupo
-
-### Cenário: Exclusão com sucesso
-
-**CT12 – Deletar grupo existente**
-- Pré-condição: Grupo cadastrado
-- Passos:
-  1. Enviar DELETE `/groups/{id}`
-- Resultado esperado:
-  - Status **200**
+  * Status 404
 
 ---
 
-### Cenário: Grupo inexistente
+## 5. Test Cases – Shows
 
-**CT13 – Deletar grupo inexistente**
-- Pré-condição: Nenhuma
-- Passos:
-  1. Enviar DELETE `/groups/{id}` com ID inválido
-- Resultado esperado:
-  - Status **404**
+### TC-08 – Criar show com sucesso
 
----
+* **Endpoint:** POST /shows
+* **Pré-condição:** Grupo existente
+* **Passos:**
 
-# Rastreabilidade
+  1. Enviar data, local, grupo
+* **Resultado esperado:**
 
-| Caso de Teste | User Story |
-|--------------|-----------|
-| CT01 | US01 |
-| CT02 | US02 |
-| CT03 | US03 |
-| CT04 | US03 |
-| CT05 | US04 |
-| CT06 | US04 |
-| CT07 | US04 |
-| CT08 | US04 |
-| CT09 | US05 |
-| CT10 | US06 |
-| CT11 | US06 |
-| CT12 | US07 |
-| CT13 | US07 |
+  * Status 201
 
 ---
 
-# Observações
+### TC-09 – Criar show com data inválida
 
-- Todos os casos de teste foram baseados nas regras de negócio definidas  
-- Os cenários cobrem tanto fluxos positivos quanto negativos  
-- Esses testes podem ser automatizados com Mocha/Chai  
+* **Endpoint:** POST /shows
+* **Passos:**
+
+  1. Enviar data no passado
+* **Resultado esperado:**
+
+  * Status 400
 
 ---
+
+### TC-10 – Listar shows
+
+* **Endpoint:** GET /shows
+* **Passos:**
+
+  1. Fazer requisição
+* **Resultado esperado:**
+
+  * Status 200
+
+---
+
+## 6. Test Cases – Tickets
+
+### TC-11 – Comprar ingresso com sucesso
+
+* **Endpoint:** POST /tickets
+* **Pré-condição:** Show com vagas disponíveis
+* **Passos:**
+
+  1. Enviar ID do show
+  2. Confirmar compra
+* **Resultado esperado:**
+
+  * Status 201
+  * Ingresso criado
+
+---
+
+### TC-12 – Comprar ingresso em show lotado
+
+* **Endpoint:** POST /tickets
+* **Passos:**
+
+  1. Tentar compra em show sem vagas
+* **Resultado esperado:**
+
+  * Status 409
+  * Mensagem de lotação atingida
+
+---
+
+### TC-13 – Listar ingressos do usuário
+
+* **Endpoint:** GET /tickets
+* **Pré-condição:** Usuário autenticado
+* **Resultado esperado:**
+
+  * Status 200
+  * Lista de ingressos
+
+---
+
+## 7. Critérios Gerais
+
+* Todos os endpoints devem validar autenticação quando aplicável
+* Todas as respostas devem seguir padrão JSON
+* Erros devem retornar mensagens claras e status HTTP corretos
+
+---
+
+## 8. Observações
+
+Este documento pode ser expandido conforme evolução da API (ex: validações adicionais, testes de carga, testes de concorrência para ingressos).
