@@ -1,91 +1,83 @@
-## ## TEST PLAN - API DE SHOWS DE K-POP
-Versao: 1.0
-Data: 01/05/2026
-Projeto: K-pop Show Management API
-Responsável: Claudia de Oliveira Mangueira
+# Plano de Testes
 
-Este documento define o plano de testes para a API de gerenciamento de shows de K-pop, incluindo funcionalidades de cadastro de grupos
+## Referência
+- ISO/IEC/IEEE 29119-1: Conceitos e definições
+- ISO/IEC/IEEE 29119-2: Processo de testes
+- ISO/IEC/IEEE 29119-3: Documentação de testes
 
-O objetivo e garantir que o sistema atenda aos requisitos funcionais e não funcionais, com foco em confiabilidade, consistência de dados e validação de regras de negocio.
+## 1. Introdução
+Este plano de testes descreve a estratégia e o escopo para validar a API K-pop, garantindo que os itens de teste estejam cobertos por casos e critérios de aceitação aprovados.
 
-OBJETIVOS DOS TESTES
-- Validar funcionamento dos endpoints da API REST
-- Garantir integridade das regras de negocio 
-- Identificar falhas funcionais e de integração
-- Validar respostas HTTP corretas (status codes e payloads)
-- Validar documentação Swagger
+## 2. Objetivos
+- Garantir qualidade funcional da API de grupos de K-pop.
+- Validar regras de negócio e requisitos de autenticação.
+- Verificar a conformidade com o contrato Swagger e a documentação de API.
+- Detectar defeitos antes da entrega.
 
-ESCOPO DOS TESTES
+## 3. Itens de Teste
+- Autenticação de usuário via `POST /api/auth/login`
+- Criação de grupo via `POST /api/groups`
+- Listagem de grupos via `GET /api/groups`
+- Consulta de grupo por ID via `GET /api/groups/{id}`
+- Atualização de grupo via `PUT /api/groups/{id}`
+- Exclusão de grupo via `DELETE /api/groups/{id}`
 
-Incluído no escopo:
-- API de Grupos (CRUD)
-- Autenticação (login, se aplicável)
-- Validação de entradas (payloads inválidos)
-- Testes de performance
+## 4. Recursos de Teste
+- `src/routes/groupRoutes.js` (Swagger / contrato de API)
+- `src/controllers/groupController.js`
+- `src/services/groupService.js`
+- `test/integration/groups.test.js`
+- `wiki/Casos-de-Teste.md`
 
-Fora do escopo:
-- Interface frontend
-- Testes de segurança avançados
+## 5. Abordagem de Teste
+### 5.1 Testes Funcionais
+- Executar casos de teste automatizados que validam os fluxos de API.
+- Validar respostas HTTP, payload e regras de negócio.
 
-TIPOS DE TESTE
-- Testes funcionais
-- Testes de integração
-- Testes de API
-- Testes de concorrência
-- Testes de performance
+### 5.2 Testes de Regressão
+- Re-executar casos existentes sempre que houver alterações em endpoints ou regras.
+- Garantir que novos recursos não quebrem funcionalidades prévias.
 
-FERRAMENTAS
-- Postman
-- K6
-- GitHub
-- Swagger
-- VS Code
-- Mocha
+### 5.3 Testes de Segurança Básicos
+- Verificar acesso sem token.
+- Verificar token inválido.
 
-AMBIENTE DE TESTE
-- Node.js
-- Express.js
-- Ambiente local (localhost:3000)
-- Banco de dados em memória
-- Swagger em /api-docs
+## 6. Critérios de Saída
+### 6.1 Critérios de Entrada
+- Código compilado e API disponível localmente.
+- Dependências instaladas (`npm install`).
+- Ambiente de teste configurado.
 
-CRITÉRIOS DE ENTRADA
-- API em execução sem erros críticos
-- Swagger acessível
-- Banco inicializado
-- Endpoints implementados
-- Postman collection disponível
+### 6.2 Critérios de Saída
+- Todos os testes automatizados relevantes passam.
+- Nenhum defeito crítico aberto nos endpoints principais.
+- Documentação de casos de teste atualizada.
 
-CRITERIOS DE SAIDA
-- 100% dos testes críticos executados
-- Nenhum bug critico aberto
-- Taxa de sucesso maior ou igual a 95%
-- Performance dentro do esperado
+## 7. Cronograma de Testes
+- Preparação: definir escopo e ambiente.
+- Execução: rodar casos de teste automatizados.
+- Avaliação: revisar resultados e re-testar após correção.
 
-ESTRATÉGIA DE TESTE
-- Testes manuais via Postman
-- Automação com Mocha, Chai e Supertest
-- Testes de carga com K6
+## 8. Ambiente de Teste
+- Ambiente local com Node.js.
+- URL base de teste: `http://localhost:3000/api`
+- Variáveis de ambiente de Postman / testes automatizados conforme `postman/kpop-local.environment.json`.
 
-RISCOS E MITIGAÇÕES
-- Concorrência em ingressos: testes com carga
-- Inconsistência de dados: validação de integração
-- API instável: monitoramento de logs
+## 9. Riscos e Restrições
+- Diferenças entre a especificação Swagger e a implementação podem gerar falsos positivos.
+- Dependência de autenticação e dados iniciais no banco em memória.
+- Arquivos Postman ausentes na coleção do repositório podem reduzir cobertura de integração manual.
 
-MÉTRICAS DE QUALIDADE
-- Taxa de testes aprovados
-- Tempo de resposta
-- Numero de bugs críticos
-- Falhas sob carga
+## 10. Responsabilidades
+- Desenvolvedora: manter casos de teste automatizados e documentação atualizada.
+- Time de QA: revisar evidências e validar resultados.
 
-ENTREGÁVEIS
-- Test Plan
-- Test Cases
-- Test Execution Report
-- Performance Report
-- Bug Reports
+## 11. Plano de Rastreamento
+- Os casos de teste são rastreáveis para os requisitos da API e para o arquivo `test/integration/groups.test.js`.
+- O documento `wiki/Casos-de-Teste.md` complementa este plano com casos detalhados.
 
-RESPONSABILIDADES
-- Desenvolvimento: implementação da API
-- QA: planejamento e execução de testes
-
+## 12. Documentos Relacionados
+- `README.md`
+- `wiki/Casos-de-Teste.md`
+- `src/routes/groupRoutes.js`
+- `test/integration/groups.test.js`
