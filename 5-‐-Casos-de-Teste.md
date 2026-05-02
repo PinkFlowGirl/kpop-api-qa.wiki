@@ -1,218 +1,64 @@
-# Casos de Testes – API K-Pop 
+# Casos de Teste
+
+## Referência
+- ISO/IEC/IEEE 29119-1: Conceitos e definições
+- ISO/IEC/IEEE 29119-2: Processo de testes
+- ISO/IEC/IEEE 29119-3: Documentação de testes
 
 ## Objetivo
-
-Este documento contém os Casos de Testes da API de gerenciamento de sistema de shows de K-pop, cobrindo autenticação, grupos, conforme boas práticas da ISO/IEC/IEEE 29119.
-
----
+Este documento define os casos de teste para a API K-pop, garantindo cobertura funcional e aderência ao padrão ISO/IEC/IEEE 29119.
 
 ## Escopo
-
-Endpoints cobertos:
-
-* Auth (Login/Register)
-* Groups
-
----
-
-## Test Cases – Auth
-
-TC-POST-01 – Cadastro válido de grupo
-
-Descrição: Validar criação de grupo com dados válidos.
-Pré-condição: API ativa
-
-- Entrada:
-```json
-{
-  "name": "IVE",
-  "debutYear": 2021,
-  "fandom": "DIVE",
-  "generation": 4
-}
-```
-- Resultado esperado: 201 Created
-- Retorna objeto criado com ID
-- Dados persistidos corretamente
-
-
----
-
-### TC-POST-02 – Nome obrigatório ausente
-
-Request:
-
-{
-  "debutYear": 2021,
-  "fandom": "DIVE",
-  "generation": 4
-}
-
-* **Endpoint:** POST /auth/register
-* **Passos:**
-
-  1. Enviar email já cadastrado
-* **Resultado esperado:**
-
-  * Status 409
-  * Mensagem de conflito
-
----
-
-### TC-03 – Login com credenciais válidas
-
-* **Endpoint:** POST /auth/login
-* **Passos:**
-
-  1. Enviar email e senha válidos
-* **Resultado esperado:**
-
-  * Status 200
-  * Token JWT retornado
-
----
-
-### TC-04 – Login com senha inválida
-
-* **Endpoint:** POST /auth/login
-* **Passos:**
-
-  1. Enviar email válido e senha incorreta
-* **Resultado esperado:**
-
-  * Status 401
-
----
-
-## 4. Test Cases – Groups
-
-### TC-05 – Criar grupo K-pop
-
-* **Endpoint:** POST /groups
-* **Pré-condição:** Usuário autenticado
-* **Passos:**
-
-  1. Enviar nome do grupo e membros
-* **Resultado esperado:**
-
-  * Status 201
-  * Grupo criado
-
----
-
-### TC-06 – Listar grupos
-
-* **Endpoint:** GET /groups
-* **Passos:**
-
-  1. Fazer requisição
-* **Resultado esperado:**
-
-  * Status 200
-  * Lista de grupos retornada
-
----
-
-### TC-07 – Buscar grupo por ID inexistente
-
-* **Endpoint:** GET /groups/:id
-* **Passos:**
-
-  1. Informar ID inválido
-* **Resultado esperado:**
-
-  * Status 404
-
----
-
-## 5. Test Cases – Shows
-
-### TC-08 – Criar show com sucesso
-
-* **Endpoint:** POST /shows
-* **Pré-condição:** Grupo existente
-* **Passos:**
-
-  1. Enviar data, local, grupo
-* **Resultado esperado:**
-
-  * Status 201
-
----
-
-### TC-09 – Criar show com data inválida
-
-* **Endpoint:** POST /shows
-* **Passos:**
-
-  1. Enviar data no passado
-* **Resultado esperado:**
-
-  * Status 400
-
----
-
-### TC-10 – Listar shows
-
-* **Endpoint:** GET /shows
-* **Passos:**
-
-  1. Fazer requisição
-* **Resultado esperado:**
-
-  * Status 200
-
----
-
-## 6. Test Cases – Tickets
-
-### TC-11 – Comprar ingresso com sucesso
-
-* **Endpoint:** POST /tickets
-* **Pré-condição:** Show com vagas disponíveis
-* **Passos:**
-
-  1. Enviar ID do show
-  2. Confirmar compra
-* **Resultado esperado:**
-
-  * Status 201
-  * Ingresso criado
-
----
-
-### TC-12 – Comprar ingresso em show lotado
-
-* **Endpoint:** POST /tickets
-* **Passos:**
-
-  1. Tentar compra em show sem vagas
-* **Resultado esperado:**
-
-  * Status 409
-  * Mensagem de lotação atingida
-
----
-
-### TC-13 – Listar ingressos do usuário
-
-* **Endpoint:** GET /tickets
-* **Pré-condição:** Usuário autenticado
-* **Resultado esperado:**
-
-  * Status 200
-  * Lista de ingressos
-
----
-
-## 7. Critérios Gerais
-
-* Todos os endpoints devem validar autenticação quando aplicável
-* Todas as respostas devem seguir padrão JSON
-* Erros devem retornar mensagens claras e status HTTP corretos
-
----
-
-## 8. Observações
-
-Este documento pode ser expandido conforme evolução da API (ex: validações adicionais, testes de carga, testes de concorrência para ingressos).
+Testar os casos principais de API para gerenciamento de grupos de K-pop:
+- Autenticação
+- Criação de grupo
+- Listagem de grupos
+- Consulta de grupo por ID
+- Atualização de grupo
+- Exclusão de grupo
+
+## Itens de Teste
+- Endpoint `POST /api/auth/login`
+- Endpoint `POST /api/groups`
+- Endpoint `GET /api/groups`
+- Endpoint `GET /api/groups/{id}`
+- Endpoint `PUT /api/groups/{id}`
+- Endpoint `DELETE /api/groups/{id}`
+
+## Critérios de Aceitação
+- Resposta com status correto conforme especificação
+- Formato de resposta consistente com o contrato Swagger
+- Validação dos dados de entrada
+- Tratamento de erros para dados inválidos ou acesso não autorizado
+- Prevenção de duplicação de grupo por nome
+
+## Estratégia de Teste
+- Teste funcional de API via requests HTTP
+- Testes automatizados com Mocha/Chai/Supertest
+- Cobertura de cenários positivos e negativos
+
+## Casos de Teste
+
+| ID | Caso de Teste | Pré-condição | Passos | Resultado Esperado |
+| --- | --- | --- | --- | --- |
+| TST-API-01 | Autenticar usuário | API em execução | 1. POST /api/auth/login com usuário/senha válidos | 200, token JWT válido |
+| TST-API-02 | Criar grupo válido | Usuário autenticado | 1. POST /api/groups com body válido | 201, `ok: true`, `message: "Grupo criado com sucesso"`, `data` com campos do grupo |
+| TST-API-03 | Evitar duplicação de nome | Usuário autenticado; grupo com mesmo nome existente | 1. POST /api/groups com nome duplicado | 400, `ok: false`, mensagem de duplicação |
+| TST-API-04 | Validar payload inválido | Usuário autenticado | 1. POST /api/groups com dados inválidos | 400, `ok: false`, mensagem de erro de validação |
+| TST-API-05 | Listar grupos autenticado | Usuário autenticado | 1. GET /api/groups | 200, `ok: true`, `data` é lista de grupos |
+| TST-API-06 | Bloquear listagem sem token | Sem token | 1. GET /api/groups | 401, `ok: false`, mensagem de token inválido/ausente |
+| TST-API-07 | Consultar grupo por ID válido | Usuário autenticado; grupo existente | 1. GET /api/groups/{id} | 200, `ok: true`, `data` com grupo correto |
+| TST-API-08 | Consultar grupo por ID inexistente | Usuário autenticado | 1. GET /api/groups/{id}` inexistente | 404, `ok: false`, `message: "Grupo não encontrado"` |
+| TST-API-09 | Atualizar grupo existente | Usuário autenticado; grupo existente | 1. PUT /api/groups/{id} com dados válidos | 200, `ok: true`, `message: "Grupo atualizado com sucesso"`, `data` atualizado |
+| TST-API-10 | Excluir grupo existente | Usuário autenticado; grupo existente | 1. DELETE /api/groups/{id} | 200, `ok: true`, `message: "Grupo removido com sucesso"`, `data` removido |
+| TST-API-11 | Verificar grupo removido | Usuário autenticado; grupo excluído | 1. GET /api/groups/{id} | 404, `ok: false`, `message: "Grupo não encontrado"` |
+
+## Observações
+- A coleta de dados de teste deve ser registrada em ambiente controlado.
+- A prova do resultado deve incluir request/response e log de execução.
+- A automação já contempla os casos principais em `test/integration/groups.test.js`.
+
+## Documentos Relacionados
+- `README.md`
+- `src/routes/groupRoutes.js` (Swagger)
+- `test/integration/groups.test.js`
