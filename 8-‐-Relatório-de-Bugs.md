@@ -201,6 +201,64 @@ Ausência de validação do formato do ID antes de realizar a busca no banco de 
 Teste manual via curl — resultado registrado durante sessão de testes exploratórios em 2026-05-02.
 
 ---
+### BR-007: API aceita generation com valor negativo
+**Severidade:** Média
+**Prioridade:** Baixa
+**Status:** Aberto
+**Componente:** src/controllers/groupController.js
+**Data:** 2026-05-02
+**Relator:** QA — Teste automatizado
+
+**Passos para reprodução**
+1. Autenticar com token válido.
+2. Enviar POST /api/groups com generation: -1.
+
+**Comportamento atual**
+A API aceita o valor e retorna 201 Created.
+
+**Comportamento esperado**
+A API deve retornar 400 Bad Request, pois generation deve ser um número positivo.
+
+**Causa raiz**
+Ausência de validação do valor mínimo do campo generation no controller ou serviço.
+
+**Ação corretiva**
+- Adicionar validação para rejeitar values negativos ou zero no campo generation.
+- Atualizar testes para validar o comportamento correto após a correção.
+
+**Evidência de verificação**
+Teste automatizado `não deve criar grupo com generation negativo` em test/integration/groups.test.js — comportamento documentado como bug em 2026-05-02.
+
+---
+
+### BR-008: API aceita name com quantidade excessiva de caracteres
+**Severidade:** Baixa
+**Prioridade:** Baixa
+**Status:** Aberto
+**Componente:** src/controllers/groupController.js
+**Data:** 2026-05-02
+**Relator:** QA — Teste automatizado
+
+**Passos para reprodução**
+1. Autenticar com token válido.
+2. Enviar POST /api/groups com name contendo 500 caracteres.
+
+**Comportamento atual**
+A API aceita o valor e retorna 201 Created.
+
+**Comportamento esperado**
+A API deve retornar 400 Bad Request, pois o campo name deve ter um limite máximo de caracteres.
+
+**Causa raiz**
+Ausência de validação de tamanho máximo do campo name no controller ou serviço.
+
+**Ação corretiva**
+- Definir e documentar o limite máximo de caracteres para o campo name.
+- Adicionar validação para rejeitar valores acima do limite definido.
+- Atualizar testes para validar o comportamento correto após a correção.
+
+**Evidência de verificação**
+Teste automatizado `não deve criar grupo com name muito longo` em test/integration/groups.test.js — comportamento documentado como bug em 2026-05-02.
 
 ## Documentos Relacionados
 - README.md
