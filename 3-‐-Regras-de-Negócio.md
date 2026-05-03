@@ -30,6 +30,10 @@ Todas as regras estão organizadas por épicos e vinculadas às User Stories.
 
 ---
 
+### RN05 – Nome não pode ser vazio
+O campo name não pode ser vazio ou conter apenas espaços
+Requisições com campo vazio devem retornar 400 (Bad Request)
+
 # Épico 2 – Gestão de Grupos
 
 ---
@@ -103,6 +107,18 @@ A API deve seguir os padrões:
 
 ---
 
+### RN15 – Generation deve ser positivo
+O campo generation deve ser um número inteiro positivo
+Valores negativos ou zero devem retornar 400 (Bad Request)
+
+---
+
+### RN16 – Limite de caracteres no nome
+O campo name deve respeitar um limite máximo de caracteres
+Valores que excedam o limite devem retornar 400 (Bad Request)
+
+---
+
 # Rastreabilidade (Traceability)
 
 | Regra | Relacionada à User Story |
@@ -121,7 +137,8 @@ A API deve seguir os padrões:
 | RN12 | Todas |
 | RN13 | Todas |
 | RN14 | Todas |
-
+| RN15 | US04 |
+| RN16 | US04 |
 ---
 
 # Observações
