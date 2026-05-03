@@ -19,8 +19,6 @@ Os testes automatizados têm como objetivo validar o comportamento da API de for
 
 ## Estrutura de Pastas
 
-A estrutura de testes está organizada da seguinte forma:
-
 test/
 ├── helpers/
 │   └── authHelper.js
