@@ -37,6 +37,20 @@ As histórias estão organizadas por épicos.
 
 ---
 
+### US04 – Criar grupo
+Como usuário autenticado
+Quero cadastrar um grupo de K-pop
+Para armazenar suas informações
+
+---
+
+### US05 – Listar grupos
+Como usuário autenticado
+Quero visualizar todos os grupos cadastrados
+Para consultar informações
+
+---
+
 # Épico 2 – Gestão de Grupos
 
 ---
