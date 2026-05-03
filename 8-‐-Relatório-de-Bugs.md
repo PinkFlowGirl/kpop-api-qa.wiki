@@ -119,14 +119,14 @@ Implementação do controller retornava diretamente o recurso em vez de usar o w
 - Atualizar testes para validar o novo formato.
 
 **Evidência de verificação**
-Todos os testes de integração passaram após a correção, incluindo validação de response.body.ok e response.body.data.
+Coleção completa adicionada em test/postman/K-pop API QA.postman_collection.json — commit a2cd83d em 2026-05-02.
 
 ---
 
 ### BR-004: Coleção Postman incompleta no repositório
 **Severidade:** Baixa
 **Prioridade:** Média
-**Status:** Aberto
+**Status:** Corrigido
 **Componente:** Documentação
 **Data:** 2026-05-01
 **Relator:** Desenvolvimento
