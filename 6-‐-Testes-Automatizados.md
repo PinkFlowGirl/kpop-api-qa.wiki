@@ -22,9 +22,10 @@ Os testes automatizados têm como objetivo validar o comportamento da API de for
 A estrutura de testes está organizada da seguinte forma:
 
 test/
-├── auth.test.js
-├── groups.test.js
-
+├── helpers/
+│   └── authHelper.js
+└── integration/
+    └── groups.test.js
 
 ---
 
@@ -83,31 +84,55 @@ No arquivo package.json, deve existir o seguinte script:
 ### Criar grupo com sucesso
 
 const request = require('supertest');
-const app = require('../app');
+const app = require('../../app');
 const { expect } = require('chai');
+const { getToken } = require('../helpers/authHelper');
 
-describe('POST /groups', () => {
+describe('POST /api/groups', () => {
   it('deve criar um grupo com sucesso', async () => {
+    const token = await getToken();
+
     const response = await request(app)
-      .post('/groups')
-      .set('Authorization', 'Bearer TOKEN_VALIDO')
-      .send({ name: 'BLACKPINK' });
+      .post('/api/groups')
+      .set('Authorization', `Bearer ${token}`)
+      .send({
+        name: 'BLACKPINK',
+        fandom: 'BLINK',
+        debutYear: 2016,
+        generation: 3,
+        members: ['Jisoo', 'Jennie', 'Rosé', 'Lisa']
+      });
 
     expect(response.status).to.equal(201);
-    expect(response.body).to.have.property('name', 'BLACKPINK');
+    expect(response.body.ok).to.equal(true);
+    expect(response.body.data).to.have.property('name', 'BLACKPINK');
   });
 });
-
 ---
 
 ## Rastreabilidade
 
 #### Os testes automatizados estão vinculados aos casos de teste definidos:
 
-- CT01 → auth.test.js
-- CT05 → groups.test.js
-- CT06 → groups.test.js
-- CT10 → groups.test.js
+- TST-API-01 → test/integration/groups.test.js (login)
+- TST-API-02 → test/integration/groups.test.js (criar grupo válido)
+- TST-API-03 → test/integration/groups.test.js (nome duplicado)
+- TST-API-04 → test/integration/groups.test.js (payload inválido)
+- TST-API-05 → test/integration/groups.test.js (listar grupos)
+- TST-API-06 → test/integration/groups.test.js (sem token)
+- TST-API-07 → test/integration/groups.test.js (GET por ID válido)
+- TST-API-08 → test/integration/groups.test.js (GET ID inexistente)
+- TST-API-09 → test/integration/groups.test.js (atualizar grupo)
+- TST-API-10 → test/integration/groups.test.js (deletar grupo)
+- TST-API-11 → test/integration/groups.test.js (grupo removido)
+- TST-API-12 → test/integration/groups.test.js (login senha errada)
+- TST-API-13 → test/integration/groups.test.js (login body vazio)
+- TST-API-14 → test/integration/groups.test.js (ID inválido)
+- TST-API-15 → test/integration/groups.test.js (PUT ID inexistente)
+- TST-API-16 → test/integration/groups.test.js (DELETE ID inexistente)
+- TST-API-17 → test/integration/groups.test.js (debutYear como texto)
+- TST-API-18 → test/integration/groups.test.js (generation negativo)
+- TST-API-19 → test/integration/groups.test.js (name muito longo)
 
 ---
 
